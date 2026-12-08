@@ -1,0 +1,63 @@
+ip: acpi
+contract: { aw: 8, dw: 32 }
+base: 0x0000B000
+size: 0x100
+regs:
+  - name: pm1_sts
+    offset: 0x00
+    desc: PM1a status register (W1C, bit0 TMR_STS, bit8 PWRBTN_STS)
+    fields: [{ name: val, bits: "15:0", sw: rw, hw: r, onwrite: woclr, hwset: true, reset: 0 }]
+  - name: pm1_en
+    offset: 0x04
+    desc: PM1a interrupt enable register
+    fields: [{ name: val, bits: "15:0", sw: rw, hw: r, reset: 0 }]
+  - name: pm1_cnt
+    offset: 0x08
+    desc: PM1a control (bit0 SCI_EN, bits 12:10 SLP_TYP, bit13 SLP_EN)
+    fields:
+      - { name: sci_en, bits: "0:0", sw: rw, hw: r, reset: 0 }
+      - { name: slp_typ, bits: "12:10", sw: rw, hw: r, reset: 0 }
+      - { name: slp_en, bits: "13:13", sw: rw, hw: r, swmod: true, reset: 0 }
+  - name: pm_tmr
+    offset: 0x10
+    desc: 24-bit ACPI PM timer readback
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: pm_step
+    offset: 0x14
+    desc: PM timer increment per cycle (test/prescale control)
+    fields: [{ name: val, width: 32, sw: rw, hw: r, reset: 1 }]
+  - name: pwrbtn_inj
+    offset: 0x18
+    desc: Inject power button / PM1 events
+    fields: [{ name: val, bits: "15:0", sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: reset_reg
+    offset: 0x1C
+    desc: ACPI FADT reset register (write 0xCF requests reboot)
+    fields: [{ name: val, bits: "7:0", sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: gpe0_sts
+    offset: 0x20
+    desc: General Purpose Event 0 status (W1C)
+    feature: gpe
+    fields: [{ name: val, bits: "15:0", sw: rw, hw: r, onwrite: woclr, hwset: true, reset: 0 }]
+  - name: gpe0_en
+    offset: 0x24
+    desc: General Purpose Event 0 enable
+    feature: gpe
+    fields: [{ name: val, bits: "15:0", sw: rw, hw: r, reset: 0 }]
+  - name: gpe0_inj
+    offset: 0x28
+    desc: Inject GPE0 event bitmask
+    feature: gpe
+    fields: [{ name: val, bits: "15:0", sw: w, hw: na, swmod: true, wrdata: true, reset: 0 }]
+  - name: arch_id
+    offset: 0xF4
+    desc: Architecture identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: cap
+    offset: 0xF8
+    desc: Hardware capability mask
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]
+  - name: version
+    offset: 0xFC
+    desc: IP version identifier
+    fields: [{ name: val, width: 32, sw: r, hw: w, volatile: true }]

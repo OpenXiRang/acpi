@@ -1,0 +1,48 @@
+name: acpi
+version: 0.1.0
+spec: '0.3'
+kind: ip
+lang: bsv
+identity:
+  slug: acpi-xirang-bsv
+  display_name: ACPI Power Management & SCI Controller
+  summary: ACPI PM1a/GPE0 power management unit with SCI_EN gated interrupt, 24-bit PM_TMR, SLP_EN S5 poweroff, and RESET_REG.
+  category: peripheral
+  subcategories:
+  - acpi
+  - power
+  ip_family: acpi
+  integration_profile:
+  - apb4-slave
+  maturity: simulated
+contract:
+  version: 1
+  ctrl:
+    shape: flat
+    aw: 8
+    dw: 32
+  irq:
+  - name: irq
+    kind: level
+params: {}
+features:
+  gpe:
+    type: bool
+    default: true
+    desc: Enable General Purpose Events block (GPE0_STS and GPE0_EN)
+test:
+  extra:
+  - gpe: true
+  - gpe: false
+emit:
+- kind: bsv
+  package: Acpi
+  module: mkAcpi
+  config_type: AcpiCfg
+  interface: AcpiIfc
+  ctrl: regs
+- kind: verilog-flat
+  bus: apb4
+deps:
+  hwcore: ^0.1
+  amba: ^0.1
